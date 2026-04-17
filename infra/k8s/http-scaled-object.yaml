@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: stoic-poincare-daa91852a5-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-51eec7-coll-9f7a76a835174e7d8a7d0e05bbd37d57/ # e.g. /infallible-naveen-... stoic-poincare-daa91852a5/
+  scaleTargetRef:
+    name: stoic-poincare-daa91852a5-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: stoic-poincare-daa91852a5-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
